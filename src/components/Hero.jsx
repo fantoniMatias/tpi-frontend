@@ -1,4 +1,4 @@
-export default function Hero() {
+export default function Hero({ setCurrentPage }) {
   return (
     <section className="hero">
       <div className="hero-content">
@@ -16,8 +16,8 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions">
-          <button className="btn-primary">Start Free Trial</button>
-          <button className="btn-secondary">View Plans</button>
+          <button className="btn-primary" onClick={() => setCurrentPage("login")}>Start Free Trial</button>
+          <button className="btn-secondary" onClick={() => setCurrentPage("plans")}>View Plans</button>
         </div>
       </div>
     </section>

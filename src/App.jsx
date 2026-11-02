@@ -24,11 +24,13 @@ function App() {
   return (
     <>
       {currentPage === "home" && <Home setCurrentPage={setCurrentPage} />}
-      {currentPage === "plans" && <Plans onBuy={handleBuy} />}
-      {currentPage === "login" && (
-        <Login onLoginSuccess={handleLoginSuccess} />
+      {currentPage === "plans" && (
+        <Plans onBuy={handleBuy} setCurrentPage={setCurrentPage} />
       )}
-      {currentPage === "dashboard" && <Dashboard />}
+      {currentPage === "login" && (
+        <Login onLoginSuccess={handleLoginSuccess} setCurrentPage={setCurrentPage} />
+      )}
+      {currentPage === "dashboard" && <Dashboard setCurrentPage={setCurrentPage} />}
     </>
   );
 }

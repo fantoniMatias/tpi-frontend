@@ -1,3 +1,26 @@
+/* ===== COLORES (variables) ===== */
+/* Guardamos los colores del diseño en un solo lugar.
+   Después los usamos así: var(--primary) */
+:root {
+  --primary: #7f13ec;        /* violeta principal */
+  --primary-hover: #6810c2;  /* violeta más oscuro para el hover */
+  --bg-dark: #191022;        /* fondo de la página */
+  --surface-dark: #211c27;   /* fondo de tarjetas */
+  --border-dark: #302839;    /* color de los bordes */
+}
+
+/* ===== ESTILOS GENERALES ===== */
+body {
+  margin: 0;                              /* saca el margen blanco que trae el navegador */
+  background-color: var(--bg-dark);
+  color: white;
+  font-family: "Noto Sans", sans-serif;   /* letra para textos */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Space Grotesk", sans-serif; /* letra para títulos */
+}
+
 /* ===== HERO ===== */
 .hero {
   min-height: 90vh;
@@ -110,4 +133,109 @@
 .feature-card p {
   color: #b3b3b3;
   font-size: 0.95rem;
+}
+
+/* ===== NAVBAR ===== */
+/* Barra de arriba: queda pegada al hacer scroll */
+.navbar {
+  position: sticky;                      /* se queda arriba al bajar */
+  top: 0;
+  z-index: 50;                           /* queda por encima del resto */
+  width: 100%;
+  border-bottom: 1px solid var(--border-dark);
+  background-color: rgba(25, 16, 34, 0.8); /* fondo oscuro un poco transparente */
+  backdrop-filter: blur(12px);           /* desenfoca lo que pasa por detrás */
+}
+
+/* Contenedor interno: centra el contenido y separa logo y menú */
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;        /* logo a la izquierda, menú a la derecha */
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo-icon {
+  color: var(--primary);
+  font-size: 30px;
+}
+
+.navbar-brand {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-link {
+  color: rgba(255, 255, 255, 0.8);       /* blanco un poco apagado */
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;                 /* saca el subrayado del link */
+  transition: color 0.2s;
+}
+
+.navbar-link:hover {
+  color: white;
+}
+
+.navbar-button {
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 15px rgba(127, 19, 236, 0.2); /* sombra violeta */
+  transition: background-color 0.2s;
+}
+
+.navbar-button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Botón de menú para celular: oculto en pantallas grandes */
+.navbar-mobile-button {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Pantallas chicas (celular): menos de 768px de ancho */
+@media (max-width: 767px) {
+  .navbar-container {
+    padding: 12px 16px;
+  }
+
+  .navbar-menu {
+    display: none;                       /* oculta los links */
+  }
+
+  .navbar-mobile-button {
+    display: block;                      /* muestra el botón ☰ */
+  }
 }

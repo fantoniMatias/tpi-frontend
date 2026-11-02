@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Login({ onLoginSuccess }) {
+export default function Login({ onLoginSuccess, setCurrentPage }) {
   const [formData, setFormData] = useState({
     email: "",
     password: ""
@@ -44,6 +44,10 @@ export default function Login({ onLoginSuccess }) {
         />
 
         <button type="submit">Entrar</button>
+
+        <button type="button" onClick={() => setCurrentPage("home")}>
+          Volver al inicio
+        </button>
       </form>
     </div>
   );

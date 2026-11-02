@@ -1,7 +1,13 @@
-export default function Plans({ onBuy }) {
+export default function Plans({ onBuy, setCurrentPage }) {
   return (
-    <button onClick={onBuy}>
-      Contratar servidor
-    </button>
+    <div>
+      <button onClick={onBuy}>
+        Contratar servidor
+      </button>
+
+      <button onClick={() => setCurrentPage("home")}>
+        Volver al inicio
+      </button>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 export default function Features() {
   return (
-    <section className="features">
+    <section className="features" id="features">
       <div className="features-container">
         <h2 className="features-title">Why choose NexusHost?</h2>
         <p className="features-subtitle">
