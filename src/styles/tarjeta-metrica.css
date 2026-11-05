@@ -1,0 +1,22 @@
+/* Tarjeta con un número importante */
+.metricas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.metrica {
+  flex: 1 1 180px;
+  color: var(--primary-light);
+}
+
+.metrica p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.metrica .metrica-valor {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+}

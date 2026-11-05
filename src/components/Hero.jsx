@@ -1,26 +1,23 @@
-export default function Hero({ setCurrentPage }) {
+import { Link } from "react-router-dom";
+import "../styles/hero.css";
+
+export default function Hero() {
   return (
     <section className="hero">
-      <div className="hero-content">
-        <span className="hero-badge">SYSTEMS OPERATIONAL</span>
+      <h1 className="hero-title">
+        Creá tu mundo.
+        <br />
+        <span className="hero-highlight">Jugá sin lag.</span>
+      </h1>
 
-        <h1 className="hero-title">
-          Forge Your World.
-          <br />
-          <span className="hero-highlight">Lag-Free Hosting.</span>
-        </h1>
+      <p className="texto-suave">
+        Creá y administrá tu servidor de Minecraft en minutos, sin conocimientos técnicos.
+      </p>
 
-        <p className="hero-description">
-          High-performance servers with 99.9% uptime, DDoS protection
-          and instant setup. Deploy your world in seconds.
-        </p>
-
-        <div className="hero-actions">
-          <button className="btn-primary" onClick={() => setCurrentPage("login")}>Start Free Trial</button>
-          <button className="btn-secondary" onClick={() => setCurrentPage("plans")}>View Plans</button>
-        </div>
+      <div className="hero-actions">
+        <Link className="btn btn-primary" to="/registro">Empezar ahora</Link>
+        <Link className="btn btn-secondary" to="/plans">Ver planes</Link>
       </div>
     </section>
   );
 }
-

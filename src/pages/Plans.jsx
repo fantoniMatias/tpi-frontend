@@ -1,13 +1,13 @@
-export default function Plans({ onBuy, setCurrentPage }) {
+import Navbar from "../components/Navbar";
+import Pricing from "../components/Pricing";
+import Footer from "../components/Footer";
+
+export default function Plans({ usuario, onBuy }) {
   return (
     <div>
-      <button onClick={onBuy}>
-        Contratar servidor
-      </button>
-
-      <button onClick={() => setCurrentPage("home")}>
-        Volver al inicio
-      </button>
+      <Navbar usuario={usuario} />
+      <Pricing onBuy={onBuy} />
+      <Footer />
     </div>
   );
 }

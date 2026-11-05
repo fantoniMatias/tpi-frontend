@@ -1,241 +1,124 @@
-/* ===== COLORES (variables) ===== */
-/* Guardamos los colores del diseño en un solo lugar.
-   Después los usamos así: var(--primary) */
+/* ESTILOS COMPARTIDOS. Lo propio de cada pantalla está en styles/ */
+
 :root {
   --primary: #7f13ec;        /* violeta principal */
-  --primary-hover: #6810c2;  /* violeta más oscuro para el hover */
+  --primary-light: #a855f7;  /* violeta claro */
   --bg-dark: #191022;        /* fondo de la página */
-  --surface-dark: #211c27;   /* fondo de tarjetas */
-  --border-dark: #302839;    /* color de los bordes */
+  --bg-darker: #141118;      /* fondo de barras e inputs */
+  --surface-dark: #231b2e;   /* fondo de tarjetas */
+  --border-dark: #302839;    /* bordes */
+  --text-muted: #ab9db9;     /* texto secundario */
+  --green: #34d399;
+  --red: #f87171;
 }
 
-/* ===== ESTILOS GENERALES ===== */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  margin: 0;                              /* saca el margen blanco que trae el navegador */
+  margin: 0;
   background-color: var(--bg-dark);
   color: white;
-  font-family: "Noto Sans", sans-serif;   /* letra para textos */
+  font-family: "Noto Sans", sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Space Grotesk", sans-serif; /* letra para títulos */
+h1, h2, h3, h4 {
+  margin-top: 0;
+  font-family: "Space Grotesk", sans-serif;
 }
 
-/* ===== HERO ===== */
-.hero {
-  min-height: 90vh;
-  display: flex;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.texto-suave {
+  color: var(--text-muted);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at top, #2a0e4e, #0a0612);
-  text-align: center;
-  padding: 2rem;
-}
-
-.hero-content {
-  max-width: 800px;
-}
-
-.hero-badge {
-  display: inline-block;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  background: rgba(168, 85, 247, 0.15);
-  color: #c084fc;
-  font-size: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.hero-title {
-  font-size: 3rem;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.hero-highlight {
-  color: #a855f7;
-}
-
-.hero-description {
-  color: #bdbdbd;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
+  color: white;
+  cursor: pointer;
 }
 
 .btn-primary {
-  padding: 0.8rem 1.5rem;
-  border-radius: 0.75rem;
-  background: #7c3aed;
-  color: white;
-  border: none;
-  cursor: pointer;
+  background-color: var(--primary);
 }
 
 .btn-secondary {
-  padding: 0.8rem 1.5rem;
-  border-radius: 0.75rem;
-  background: #1f1f1f;
-  color: white;
-  border: 1px solid #333;
-  cursor: pointer;
+  background-color: var(--surface-dark);
+  border-color: var(--border-dark);
 }
 
-/* ===== FEATURES ===== */
-.features {
-  padding: 5rem 2rem;
-  background-color: #0f0a18;
+.btn-danger {
+  background-color: transparent;
+  border-color: var(--red);
+  color: var(--red);
 }
 
-.features-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.features-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.features-subtitle {
-  color: #b3b3b3;
-  margin-bottom: 3rem;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
-
-.feature-card {
-  background: #1a1226;
-  border-radius: 1rem;
-  padding: 2rem;
-  transition: transform 0.2s ease;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-}
-
-.feature-card h3 {
-  margin-bottom: 0.5rem;
-}
-
-.feature-card p {
-  color: #b3b3b3;
-  font-size: 0.95rem;
-}
-
-/* ===== NAVBAR ===== */
-/* Barra de arriba: queda pegada al hacer scroll */
-.navbar {
-  position: sticky;                      /* se queda arriba al bajar */
-  top: 0;
-  z-index: 50;                           /* queda por encima del resto */
+.btn-block {
   width: 100%;
-  border-bottom: 1px solid var(--border-dark);
-  background-color: rgba(25, 16, 34, 0.8); /* fondo oscuro un poco transparente */
-  backdrop-filter: blur(12px);           /* desenfoca lo que pasa por detrás */
 }
 
-/* Contenedor interno: centra el contenido y separa logo y menú */
-.navbar-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 12px 40px;
+/* Tarjetas */
+.tarjeta {
+  padding: 24px;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 16px;
+}
+
+/* Formularios */
+.campo {
   display: flex;
-  align-items: center;
-  justify-content: space-between;        /* logo a la izquierda, menú a la derecha */
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
-.navbar-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.navbar-logo-icon {
-  color: var(--primary);
-  font-size: 30px;
-}
-
-.navbar-brand {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.navbar-menu {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.navbar-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.navbar-link {
-  color: rgba(255, 255, 255, 0.8);       /* blanco un poco apagado */
+.campo label {
+  color: var(--text-muted);
   font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;                 /* saca el subrayado del link */
-  transition: color 0.2s;
 }
 
-.navbar-link:hover {
-  color: white;
-}
-
-.navbar-button {
-  height: 40px;
-  padding: 0 20px;
-  border: none;
-  border-radius: 12px;
-  background-color: var(--primary);
-  color: white;
+.entrada {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--bg-darker);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  font-family: inherit;
   font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 10px 15px rgba(127, 19, 236, 0.2); /* sombra violeta */
-  transition: background-color 0.2s;
-}
-
-.navbar-button:hover {
-  background-color: var(--primary-hover);
-}
-
-/* Botón de menú para celular: oculto en pantallas grandes */
-.navbar-mobile-button {
-  display: none;
-  background: none;
-  border: none;
   color: white;
-  cursor: pointer;
 }
 
-/* Pantallas chicas (celular): menos de 768px de ancho */
-@media (max-width: 767px) {
-  .navbar-container {
-    padding: 12px 16px;
-  }
+.mensaje-error {
+  color: var(--red);
+  font-size: 14px;
+}
 
-  .navbar-menu {
-    display: none;                       /* oculta los links */
-  }
+/* Etiquetas de estado */
+.etiqueta {
+  font-size: 13px;
+  font-weight: 600;
+}
 
-  .navbar-mobile-button {
-    display: block;                      /* muestra el botón ☰ */
-  }
+.etiqueta-activa {
+  color: var(--green);
+}
+
+.etiqueta-apagada {
+  color: var(--red);
 }

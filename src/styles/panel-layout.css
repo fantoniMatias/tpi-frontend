@@ -1,0 +1,91 @@
+/* Marco de las páginas privadas */
+.panel {
+  min-height: 100vh;
+  display: flex;
+}
+
+.panel-menu {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: var(--bg-darker);
+  border-right: 1px solid var(--border-dark);
+}
+
+.panel-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-light);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.panel-links {
+  flex: 1;                               /* baja al usuario hasta el final */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* NavLink agrega la clase "active" al link de la página actual */
+.panel-link.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.panel-usuario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.panel-salir {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.panel-principal {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 16px;
+}
+
+.panel-principal h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.panel-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* En celular el menú pasa arriba */
+@media (max-width: 767px) {
+  .panel {
+    flex-direction: column;
+  }
+
+  .panel-menu {
+    width: 100%;
+  }
+}

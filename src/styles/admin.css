@@ -1,0 +1,57 @@
+/* Panel de administración */
+.admin-tabla-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-tabla-cabecera h3 {
+  margin: 0;
+}
+
+.admin-buscador {
+  max-width: 320px;
+}
+
+/* En pantallas chicas la tabla se mueve de costado */
+.admin-tabla-scroll {
+  overflow-x: auto;
+}
+
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;             /* une los bordes de las celdas */
+  font-size: 14px;
+}
+
+.admin-tabla th {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-dark);
+  white-space: nowrap;
+}
+
+.admin-link {
+  color: var(--primary-light);
+  font-weight: 700;
+}
+
+.admin-rol {
+  width: auto;
+  padding: 8px;
+}
+
+.admin-tabla .btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}

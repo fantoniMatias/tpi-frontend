@@ -1,0 +1,7 @@
+/* Pie de las páginas públicas */
+.footer {
+  padding: 24px 16px;
+  border-top: 1px solid var(--border-dark);
+  text-align: center;
+  font-size: 13px;
+}

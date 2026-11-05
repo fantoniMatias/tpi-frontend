@@ -1,0 +1,14 @@
+/* Lista de "Mis servidores" */
+.servidores-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.servidor-tarjeta {
+  flex: 0 1 320px;
+}
+
+.servidor-tarjeta h3 {
+  margin: 12px 0 4px;
+}

@@ -1,0 +1,74 @@
+/* Panel de un servidor */
+.servidor-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.servidor-cabecera h2 {
+  margin: 12px 0 4px;
+  font-size: 28px;
+}
+
+.servidor-cabecera p {
+  margin: 0;
+}
+
+.servidor-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.servidor-columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* ===== CONSOLA ===== */
+.consola {
+  flex: 2 1 400px;                       /* ocupa el doble que los detalles */
+  min-width: 0;
+  padding: 16px;
+  background-color: #0f0f12;
+  border: 1px solid var(--border-dark);
+  border-radius: 16px;
+}
+
+.consola h3 {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.consola-salida {
+  height: 260px;
+  overflow-y: auto;                      /* si hay muchas líneas aparece scroll */
+  font-family: monospace;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.consola-salida p {
+  margin: 0 0 4px;
+}
+
+.consola-entrada {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ===== DETALLES ===== */
+.servidor-detalles {
+  flex: 1 1 240px;
+}
+
+.servidor-detalles p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}

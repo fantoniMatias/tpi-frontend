@@ -1,0 +1,35 @@
+/* Tarjetas de funciones del inicio */
+.features {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 16px 0;
+  text-align: center;
+}
+
+.features-title {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.features-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.feature-card {
+  flex: 1 1 280px;
+  text-align: left;
+  color: var(--primary-light);
+}
+
+.feature-card h3 {
+  margin: 12px 0 4px;
+  color: white;
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 14px;
+}

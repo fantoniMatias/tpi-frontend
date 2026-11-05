@@ -1,0 +1,22 @@
+/* Sección principal del inicio */
+.hero {
+  padding: 96px 16px;
+  text-align: center;
+  background-color: var(--bg-darker);
+}
+
+.hero-title {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.hero-highlight {
+  color: var(--primary-light);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
