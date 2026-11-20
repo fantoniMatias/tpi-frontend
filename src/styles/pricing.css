@@ -4,6 +4,7 @@
   margin: 0 auto;
   padding: 64px 16px;
   text-align: center;
+  animation: aparecer 0.8s;
 }
 
 .pricing-title {
@@ -20,9 +21,60 @@
 
 .plan-card {
   flex: 1 1 280px;
+  position: relative;                    /* para ubicar la etiqueta arriba */
   display: flex;
   flex-direction: column;
   text-align: left;
+  border-bottom: 3px solid var(--primary);
+}
+
+/* El plan más popular tiene borde violeta y brillo */
+.plan-popular {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 30px rgba(127, 19, 236, 0.35);
+}
+
+.plan-etiqueta {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.plan-lista {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+/* La imagen del mob crece un poco al pasar el mouse */
+.plan-imagen {
+  transition: transform 0.25s;
+}
+
+.plan-card:hover .plan-imagen {
+  transform: scale(1.1);
+}
+
+/* Página de planes: tarjetas sobre una foto de fondo */
+.planes-fondo {
+  background-image: linear-gradient(rgba(25, 16, 34, 0.55), rgba(25, 16, 34, 0.9)), url("/fondos/planes.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;          /* la foto queda quieta al bajar */
+}
+
+.planes-fondo .tarjeta {
+  background-color: rgba(35, 27, 46, 0.85);
+  backdrop-filter: blur(6px);
 }
 
 .plan-imagen {

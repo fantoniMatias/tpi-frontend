@@ -5,11 +5,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background-image: linear-gradient(rgba(20, 17, 24, 0.6), rgba(25, 16, 34, 0.85)), url("/fondos/login.webp");
+  background-size: cover;
+  background-position: center;
 }
 
+/* Tarjeta semitransparente: se ve la foto desenfocada por detrás */
 .auth-form {
   width: 100%;
   max-width: 420px;
+  background-color: rgba(35, 27, 46, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  animation: aparecer 0.6s;
 }
 
 .auth-form h1 {

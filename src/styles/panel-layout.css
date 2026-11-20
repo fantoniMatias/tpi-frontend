@@ -2,26 +2,32 @@
 .panel {
   min-height: 100vh;
   display: flex;
+  flex-direction: row-reverse;           /* el menú queda a la derecha, del mismo lado que "Mi panel" */
 }
 
 .panel-menu {
-  width: 240px;
+  width: 260px;
   flex-shrink: 0;
-  padding: 20px 16px;
+  height: 100vh;
+  position: sticky;                      /* el menú queda quieto al bajar */
+  top: 0;
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  background-color: var(--bg-darker);
-  border-right: 1px solid var(--border-dark);
+  gap: 28px;
+  background-color: rgba(20, 17, 24, 0.9);
+  backdrop-filter: blur(8px);
+  border-left: 1px solid var(--border-dark);
 }
 
 .panel-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 0 8px;
   color: var(--primary-light);
   font-family: "Space Grotesk", sans-serif;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
 }
 
@@ -39,20 +45,59 @@
   padding: 10px 12px;
   border-radius: 10px;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.panel-link:hover {
+  background-color: var(--surface-dark);
+  color: white;
+  transform: translateX(-4px);           /* se corre un poco hacia el contenido */
 }
 
 /* NavLink agrega la clase "active" al link de la página actual */
 .panel-link.active {
   background-color: var(--primary);
   color: white;
+  box-shadow: 0 4px 16px rgba(127, 19, 236, 0.4);
 }
 
+/* Cuenta: avatar con inicial, nombre, email y botón de salir */
 .panel-usuario {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
   font-size: 14px;
+}
+
+.panel-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  font-weight: 700;
+}
+
+.panel-usuario-datos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-usuario-datos span {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;               /* corta el email largo con "..." */
 }
 
 .panel-salir {
@@ -60,23 +105,43 @@
   border: none;
   color: var(--text-muted);
   cursor: pointer;
+  transition: color 0.2s;
+}
+
+.panel-salir:hover {
+  color: var(--red);
 }
 
 .panel-principal {
   flex: 1;
   min-width: 0;
-  padding: 24px 16px;
+  padding: 32px 24px;
+  /* Foto de la cueva con una capa oscura y un brillo violeta arriba a la izquierda */
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(127, 19, 236, 0.25), transparent 40%),
+    linear-gradient(rgba(20, 17, 24, 0.7), rgba(20, 17, 24, 0.9)),
+    url("/fondos/panel.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Tarjetas semitransparentes sobre la foto */
+.panel-principal .tarjeta {
+  background-color: rgba(35, 27, 46, 0.8);
+  backdrop-filter: blur(8px);
 }
 
 .panel-principal h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 28px;
 }
 
 .panel-contenido {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  animation: aparecer 0.5s;
 }
 
 /* En celular el menú pasa arriba */
@@ -87,5 +152,7 @@
 
   .panel-menu {
     width: 100%;
+    height: auto;
+    position: static;
   }
 }

@@ -18,7 +18,7 @@ export default function Features() {
 
       <div className="features-lista">
         {FUNCIONES.map((funcion) => (
-          <div className="tarjeta feature-card" key={funcion.titulo}>
+          <div className="tarjeta tarjeta-hover feature-card" key={funcion.titulo}>
             <Icon nombre={funcion.icono} />
             <h3>{funcion.titulo}</h3>
             <p className="texto-suave">{funcion.texto}</p>

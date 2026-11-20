@@ -26,10 +26,19 @@ export default function Pricing({ onBuy, destacados }) {
 
       <div className="pricing-lista">
         {visibles.map((plan) => (
-          <div className="tarjeta plan-card" key={plan.id_plan}>
-            <img className="plan-imagen" src={`/mobs/${plan.id_plan}.png`} alt={plan.nombre} />
+          <div
+            className={plan.nombre === "Creeper" ? "tarjeta tarjeta-hover plan-card plan-popular" : "tarjeta tarjeta-hover plan-card"}
+            key={plan.id_plan}
+          >
+            {plan.nombre === "Creeper" && <span className="plan-etiqueta">Más popular</span>}
+            <img className="plan-imagen" src={plan.imagen} alt={plan.nombre} />
             <h3>{plan.nombre}</h3>
             <p className="plan-descripcion texto-suave">{plan.descripcion}</p>
+            <ul className="plan-lista">
+              <li>✓ {plan.ram_gb} GB de RAM</li>
+              <li>✓ {plan.almacenamiento_gb} GB de disco</li>
+              <li>✓ Hasta {plan.max_jugadores} jugadores</li>
+            </ul>
             <p className="plan-precio">
               ${Number(plan.precio)} <span className="texto-suave">/ mes</span>
             </p>

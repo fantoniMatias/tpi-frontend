@@ -7,6 +7,20 @@
   height: 100%;
   z-index: 100;
   background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  animation: oscurecer 0.25s;
+}
+
+/* El fondo aparece de a poco y la ventana crece desde más chica */
+@keyframes oscurecer {
+  from { opacity: 0; }
+}
+
+@keyframes abrir-modal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
 }
 
 .modal {
@@ -24,6 +38,8 @@
   border: 1px solid var(--border-dark);
   border-radius: 16px;
   text-align: left;
+  box-shadow: 0 0 40px rgba(127, 19, 236, 0.3);
+  animation: abrir-modal 0.25s;
 }
 
 .modal-cabecera {

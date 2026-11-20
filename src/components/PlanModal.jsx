@@ -9,7 +9,7 @@ export default function PlanModal({ plan, onCerrar, onBuy }) {
 
       <div className="modal">
         <div className="modal-cabecera">
-          <img className="plan-imagen" src={`/mobs/${plan.id_plan}.png`} alt={plan.nombre} />
+          <img className="plan-imagen" src={plan.imagen} alt={plan.nombre} />
           <h2>{plan.nombre}</h2>
           <button className="modal-cerrar" onClick={onCerrar} title="Cerrar">
             <Icon nombre="close" />

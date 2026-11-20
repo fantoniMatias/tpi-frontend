@@ -51,15 +51,33 @@ a {
   font-weight: 700;
   color: white;
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; /* los cambios se hacen de a poco */
+}
+
+/* Al pasar el mouse el botón sube un poco y al hacer clic se achica */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
   background-color: var(--primary);
 }
 
+.btn-primary:hover {
+  box-shadow: 0 8px 24px rgba(127, 19, 236, 0.45); /* brillo violeta */
+}
+
 .btn-secondary {
   background-color: var(--surface-dark);
   border-color: var(--border-dark);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-light);
 }
 
 .btn-danger {
@@ -102,6 +120,14 @@ a {
   font-family: inherit;
   font-size: 14px;
   color: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Campo seleccionado: borde violeta */
+.entrada:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
 }
 
 .mensaje-error {
@@ -117,6 +143,46 @@ a {
 
 .etiqueta-activa {
   color: var(--green);
+}
+
+/* Punto verde que late al lado de "En línea" */
+.etiqueta-activa::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background-color: var(--green);
+  animation: latido 1.5s infinite;
+}
+
+/* ANIMACIONES. @keyframes define los pasos y "animation" la usa */
+@keyframes latido {
+  50% { opacity: 0.3; }
+}
+
+/* Aparece desde abajo, de transparente a visible */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tarjeta que sube al pasar el mouse */
+.tarjeta-hover {
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.tarjeta-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 
 .etiqueta-apagada {

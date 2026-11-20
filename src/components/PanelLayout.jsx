@@ -12,24 +12,40 @@ export default function PanelLayout({ titulo, subtitulo, usuario, onLogout, chil
         </Link>
 
         <nav className="panel-links">
+          <NavLink className="panel-link" to="/" end>
+            <Icon nombre="home" /> Inicio
+          </NavLink>
           <NavLink className="panel-link" to="/dashboard">
             <Icon nombre="dashboard" /> Mis servidores
           </NavLink>
           <NavLink className="panel-link" to="/crear-servidor">
             <Icon nombre="add_circle" /> Crear servidor
           </NavLink>
+          <NavLink className="panel-link" to="/servidor-personalizado">
+            <Icon nombre="tune" /> Servidor personalizado
+          </NavLink>
           <NavLink className="panel-link" to="/plans">
-            <Icon nombre="payments" /> Planes
+            <Icon nombre="dns" /> Planes
           </NavLink>
           {usuario.rol === "admin" && (
-            <NavLink className="panel-link" to="/admin">
+            <NavLink className="panel-link" to="/admin/planes">
+              <Icon nombre="edit_note" /> Gestionar planes
+            </NavLink>
+          )}
+          {usuario.rol === "admin" && (
+            <NavLink className="panel-link" to="/admin" end>
               <Icon nombre="admin_panel_settings" /> Administración
             </NavLink>
           )}
         </nav>
 
+        {/* Cuenta: igual que el botón de cuenta del header */}
         <div className="panel-usuario">
-          <strong>{usuario.username}</strong>
+          <span className="panel-avatar">{usuario.username[0].toUpperCase()}</span>
+          <div className="panel-usuario-datos">
+            <strong>{usuario.username}</strong>
+            <span className="texto-suave">{usuario.email}</span>
+          </div>
           <button className="panel-salir" onClick={onLogout} title="Cerrar sesión">
             <Icon nombre="logout" />
           </button>

@@ -1,0 +1,59 @@
+/* Bloques de foto y texto del inicio */
+.destacados {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.destacado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+
+/* Los bloques pares dan vuelta el orden: la foto pasa a la derecha */
+.destacado:nth-child(even) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.destacado-imagen {
+  flex: 1 1 400px;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;                     /* recorta la foto sin deformarla */
+  border-radius: 16px;
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s;
+}
+
+.destacado-imagen:hover {
+  transform: scale(1.03);
+}
+
+.destacado-texto {
+  flex: 1 1 360px;
+}
+
+.destacado-texto h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.destacado-texto p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* En celular todos quedan igual: foto arriba y texto abajo */
+@media (max-width: 800px) {
+  .destacado:nth-child(even) {
+    flex-direction: row;
+    text-align: left;
+  }
+}

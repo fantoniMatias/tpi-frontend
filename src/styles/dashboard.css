@@ -2,13 +2,50 @@
 .servidores-lista {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 20px;
 }
 
 .servidor-tarjeta {
-  flex: 0 1 320px;
+  flex: 1 1 460px;
+  max-width: 640px;
+}
+
+.servidor-tarjeta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
 }
 
 .servidor-tarjeta h3 {
   margin: 12px 0 4px;
+  font-size: 24px;
+}
+
+.servidor-tarjeta p {
+  margin: 0 0 20px;
+}
+
+/* Barras de uso de CPU y RAM */
+.uso-fila {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.uso-barra {
+  height: 8px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background-color: var(--bg-darker);
+  overflow: hidden;
+}
+
+/* La parte llena: su ancho viene del JSX (style={{ width }}) */
+.uso-barra div {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  transition: width 0.6s;
 }

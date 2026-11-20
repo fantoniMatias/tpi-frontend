@@ -20,8 +20,35 @@
 
 .feature-card {
   flex: 1 1 280px;
-  text-align: left;
-  color: var(--primary-light);
+  padding: 32px 24px;
+  text-align: center;
+  --color: var(--primary);               /* color del ícono, cambia en cada tarjeta */
+}
+
+/* nth-child elige la tarjeta según su posición: 1ra, 2da, 3ra... */
+.feature-card:nth-child(2) { --color: #3b82f6; }
+.feature-card:nth-child(3) { --color: #f59e0b; }
+.feature-card:nth-child(4) { --color: #10b981; }
+.feature-card:nth-child(5) { --color: #ec4899; }
+.feature-card:nth-child(6) { --color: #06b6d4; }
+
+/* Ícono dentro de un cuadradito de color */
+.feature-card .material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  font-size: 30px;
+  background-color: var(--color);
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s;
+}
+
+.feature-card:hover .material-symbols-outlined {
+  transform: rotate(-8deg) scale(1.1);
 }
 
 .feature-card h3 {
