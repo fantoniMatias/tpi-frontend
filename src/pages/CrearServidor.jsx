@@ -117,6 +117,10 @@ export default function CrearServidor({ usuario, onLogout }) {
 
         <button className="btn btn-primary btn-block">Crear servidor</button>
         <p className="texto-suave">Es una compra simulada: no se cobra nada.</p>
+
+        <button type="button" className="btn btn-secondary btn-block" onClick={() => navigate("/servidor-personalizado")}>
+          ¿Ningún plan te sirve? Armá uno personalizado
+        </button>
       </form>
     </PanelLayout>
   );
