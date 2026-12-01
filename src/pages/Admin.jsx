@@ -10,7 +10,7 @@ import "../styles/admin.css";
 export default function Admin({ usuario, onLogout }) {
   const [servidores, setServidores] = useState([]);
   const [usuarios, setUsuarios] = useState([]);
-  const [recarga, setRecarga] = useState(0); // al cambiar, se vuelven a pedir los datos
+  const [recarga, setRecarga] = useState(0);
 
   useEffect(() => {
     axios.get(`${API_URL}/servidores`, conToken()).then((r) => setServidores(r.data));

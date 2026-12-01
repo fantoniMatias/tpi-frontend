@@ -23,7 +23,6 @@ export default function ServidorPersonalizado({ usuario, onLogout }) {
     axios.get(`${API_URL}/ubicaciones`).then((respuesta) => setUbicaciones(respuesta.data));
   }, []);
 
-  // $1500 por GB de RAM y $50 por GB de disco. Se recalcula cada vez que cambia algo
   const precio = ram * 1500 + disco * 50;
 
   const handleSubmit = async (e) => {
@@ -37,7 +36,6 @@ export default function ServidorPersonalizado({ usuario, onLogout }) {
     setPagando(true);
   };
 
-  // Se llama desde Pago al tocar "Confirmar compra"
   const confirmarCompra = async (metodo) => {
     const respuesta = await axios.post(
       `${API_URL}/servidores`,

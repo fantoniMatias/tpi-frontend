@@ -6,7 +6,6 @@ const metodos = [
   { valor: "transferencia", texto: "Transferencia bancaria" }
 ];
 
-// Paso de pago simulado: muestra el resumen y deja elegir cómo pagar
 export default function Pago({ nombre, detalle, total, onConfirmar, onVolver }) {
   const [metodo, setMetodo] = useState("tarjeta");
 

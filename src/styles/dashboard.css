@@ -1,4 +1,3 @@
-/* Lista de "Mis servidores" */
 .servidores-lista {
   display: flex;
   flex-wrap: wrap;
@@ -25,7 +24,6 @@
   margin: 0 0 20px;
 }
 
-/* Barras de uso de CPU y RAM */
 .uso-fila {
   display: flex;
   justify-content: space-between;
@@ -42,7 +40,6 @@
   overflow: hidden;
 }
 
-/* La parte llena: su ancho viene del JSX (style={{ width }}) */
 .uso-barra div {
   height: 100%;
   border-radius: 999px;

@@ -1,13 +1,11 @@
-/* ESTILOS COMPARTIDOS. Lo propio de cada pantalla está en styles/ */
-
 :root {
-  --primary: #7f13ec;        /* violeta principal */
-  --primary-light: #a855f7;  /* violeta claro */
-  --bg-dark: #191022;        /* fondo de la página */
-  --bg-darker: #141118;      /* fondo de barras e inputs */
-  --surface-dark: #231b2e;   /* fondo de tarjetas */
-  --border-dark: #302839;    /* bordes */
-  --text-muted: #ab9db9;     /* texto secundario */
+  --primary: #7f13ec;
+  --primary-light: #a855f7;
+  --bg-dark: #191022;
+  --bg-darker: #141118;
+  --surface-dark: #231b2e;
+  --border-dark: #302839;
+  --text-muted: #ab9db9;
   --green: #34d399;
   --red: #f87171;
 }
@@ -37,7 +35,6 @@ a {
   color: var(--text-muted);
 }
 
-/* Botones */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -51,10 +48,9 @@ a {
   font-weight: 700;
   color: white;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; /* los cambios se hacen de a poco */
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-/* Al pasar el mouse el botón sube un poco y al hacer clic se achica */
 .btn:hover {
   transform: translateY(-2px);
 }
@@ -68,7 +64,7 @@ a {
 }
 
 .btn-primary:hover {
-  box-shadow: 0 8px 24px rgba(127, 19, 236, 0.45); /* brillo violeta */
+  box-shadow: 0 8px 24px rgba(127, 19, 236, 0.45);
 }
 
 .btn-secondary {
@@ -90,7 +86,6 @@ a {
   width: 100%;
 }
 
-/* Tarjetas */
 .tarjeta {
   padding: 24px;
   background-color: var(--surface-dark);
@@ -98,7 +93,6 @@ a {
   border-radius: 16px;
 }
 
-/* Formularios */
 .campo {
   display: flex;
   flex-direction: column;
@@ -123,7 +117,6 @@ a {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Campo seleccionado: borde violeta */
 .entrada:focus {
   outline: none;
   border-color: var(--primary-light);
@@ -135,7 +128,6 @@ a {
   font-size: 14px;
 }
 
-/* Etiquetas de estado */
 .etiqueta {
   font-size: 13px;
   font-weight: 600;
@@ -145,7 +137,6 @@ a {
   color: var(--green);
 }
 
-/* Punto verde que late al lado de "En línea" */
 .etiqueta-activa::before {
   content: "";
   display: inline-block;
@@ -157,12 +148,10 @@ a {
   animation: latido 1.5s infinite;
 }
 
-/* ANIMACIONES. @keyframes define los pasos y "animation" la usa */
 @keyframes latido {
   50% { opacity: 0.3; }
 }
 
-/* Aparece desde abajo, de transparente a visible */
 @keyframes aparecer {
   from {
     opacity: 0;
@@ -174,7 +163,6 @@ a {
   }
 }
 
-/* Tarjeta que sube al pasar el mouse */
 .tarjeta-hover {
   transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }

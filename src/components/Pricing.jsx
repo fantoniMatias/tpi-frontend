@@ -5,7 +5,6 @@ import { API_URL } from "../config";
 import PlanModal from "./PlanModal";
 import "../styles/pricing.css";
 
-// En el inicio recibe "destacados" y muestra solo esos planes. Si no, muestra todos
 export default function Pricing({ onBuy, destacados }) {
   const navigate = useNavigate();
   const [planes, setPlanes] = useState([]);

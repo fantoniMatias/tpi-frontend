@@ -12,7 +12,7 @@ import Admin from "./pages/Admin";
 import AdminPlanes from "./pages/AdminPlanes";
 
 export default function App() {
-  // Si hay un usuario guardado sigue la sesión. Si no, queda en null
+
   const [usuario, setUsuario] = useState(JSON.parse(localStorage.getItem("usuario")));
   const navigate = useNavigate();
 
@@ -31,10 +31,8 @@ export default function App() {
     navigate("/login");
   };
 
-  // Muestra la página solo si hay sesión
   const privada = (pagina) => (usuario ? pagina : <Navigate to="/login" />);
 
-  // Muestra la página solo si el usuario es admin
   const soloAdmin = (pagina) => (usuario && usuario.rol === "admin" ? pagina : <Navigate to="/login" />);
 
   return (

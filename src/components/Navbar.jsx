@@ -4,7 +4,7 @@ import Icon from "./Icon";
 import "../styles/navbar.css";
 
 export default function Navbar({ usuario, onLogout }) {
-  // true cuando el menú de la cuenta está abierto
+
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   return (
@@ -28,7 +28,7 @@ export default function Navbar({ usuario, onLogout }) {
 
           <div className="navbar-cuenta">
             <button className="navbar-usuario" onClick={() => setMenuAbierto(!menuAbierto)}>
-              {/* Avatar con la primera letra del usuario */}
+
               <span className="navbar-avatar">{usuario.username[0].toUpperCase()}</span>
               {usuario.username}
               <Icon nombre={menuAbierto ? "expand_less" : "expand_more"} />

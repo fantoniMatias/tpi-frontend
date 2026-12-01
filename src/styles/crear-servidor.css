@@ -1,9 +1,7 @@
-/* Formulario para crear un servidor */
 .crear {
   max-width: 560px;
 }
 
-/* Barras de RAM y disco: accent-color cambia el azul del navegador por el violeta */
 .crear input[type="range"] {
   width: 100%;
   accent-color: var(--primary-light);
@@ -15,7 +13,6 @@
   font-weight: 700;
 }
 
-/* Cada método de pago: una caja que se marca en violeta al elegirla */
 .pago-opcion {
   display: flex;
   align-items: center;

@@ -4,7 +4,6 @@ import { API_URL, conToken } from "../config";
 import PanelLayout from "../components/PanelLayout";
 import "../styles/admin-planes.css";
 
-// Formulario vacío: se usa al crear un plan nuevo y al cancelar una edición
 const VACIO = {
   nombre: "",
   descripcion: "",
@@ -19,15 +18,14 @@ const VACIO = {
 export default function AdminPlanes({ usuario, onLogout }) {
   const [planes, setPlanes] = useState([]);
   const [formulario, setFormulario] = useState(VACIO);
-  const [editandoId, setEditandoId] = useState(null); // null = creando uno nuevo
+  const [editandoId, setEditandoId] = useState(null);
   const [mensaje, setMensaje] = useState("");
-  const [recarga, setRecarga] = useState(0); // al cambiar, se vuelven a pedir los planes
+  const [recarga, setRecarga] = useState(0);
 
   useEffect(() => {
     axios.get(`${API_URL}/planes`).then((respuesta) => setPlanes(respuesta.data));
   }, [recarga]);
 
-  // Un solo manejador para todos los campos: usa el "name" del input para saber cuál cambiar
   const cambiar = (e) => {
     setFormulario({ ...formulario, [e.target.name]: e.target.value });
   };
@@ -44,7 +42,7 @@ export default function AdminPlanes({ usuario, onLogout }) {
   };
 
   const eliminar = async (plan) => {
-    // confirm muestra una ventanita del navegador con Aceptar y Cancelar
+
     if (!window.confirm(`¿Eliminar el plan ${plan.nombre}?`)) {
       return;
     }
@@ -54,7 +52,7 @@ export default function AdminPlanes({ usuario, onLogout }) {
       setMensaje(`Plan ${plan.nombre} eliminado`);
       setRecarga(recarga + 1);
     } catch {
-      // La base no deja borrar un plan que tiene servidores creados
+
       setMensaje(`No se puede eliminar ${plan.nombre}: hay servidores que lo usan.`);
     }
   };
@@ -109,7 +107,6 @@ export default function AdminPlanes({ usuario, onLogout }) {
             />
           </div>
 
-          {/* Vista previa de la imagen mientras se escribe la dirección */}
           {formulario.imagen && <img className="plan-imagen" src={formulario.imagen} alt="Vista previa" />}
 
           <div className="admin-planes-numeros">

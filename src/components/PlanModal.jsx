@@ -4,7 +4,7 @@ import "../styles/modal.css";
 export default function PlanModal({ plan, onCerrar, onBuy }) {
   return (
     <div>
-      {/* Al tocar el fondo oscuro se cierra la ventana */}
+
       <div className="modal-fondo" onClick={onCerrar}></div>
 
       <div className="modal">

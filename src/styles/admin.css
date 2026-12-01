@@ -1,4 +1,3 @@
-/* Panel de administración */
 .admin-tabla-cabecera {
   display: flex;
   flex-wrap: wrap;
@@ -16,14 +15,13 @@
   max-width: 320px;
 }
 
-/* En pantallas chicas la tabla se mueve de costado */
 .admin-tabla-scroll {
   overflow-x: auto;
 }
 
 .admin-tabla {
   width: 100%;
-  border-collapse: collapse;             /* une los bordes de las celdas */
+  border-collapse: collapse;
   font-size: 14px;
 }
 

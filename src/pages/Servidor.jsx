@@ -9,11 +9,11 @@ import Icon from "../components/Icon";
 import "../styles/servidor.css";
 
 export default function Servidor({ usuario, onLogout }) {
-  const { id } = useParams(); // id de la dirección, ejemplo: /servidores/7
+  const { id } = useParams();
   const navigate = useNavigate();
   const [servidor, setServidor] = useState(null);
   const [estado, setEstado] = useState("");
-  const [lineas, setLineas] = useState(["Servidor listo"]); // consola simulada
+  const [lineas, setLineas] = useState(["Servidor listo"]);
   const [comando, setComando] = useState("");
 
   useEffect(() => {

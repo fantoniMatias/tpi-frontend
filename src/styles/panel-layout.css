@@ -1,15 +1,14 @@
-/* Marco de las páginas privadas */
 .panel {
   min-height: 100vh;
   display: flex;
-  flex-direction: row-reverse;           /* el menú queda a la derecha, del mismo lado que "Mi panel" */
+  flex-direction: row-reverse;
 }
 
 .panel-menu {
   width: 260px;
   flex-shrink: 0;
   height: 100vh;
-  position: sticky;                      /* el menú queda quieto al bajar */
+  position: sticky;
   top: 0;
   padding: 24px 16px;
   display: flex;
@@ -32,7 +31,7 @@
 }
 
 .panel-links {
-  flex: 1;                               /* baja al usuario hasta el final */
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -53,17 +52,15 @@
 .panel-link:hover {
   background-color: var(--surface-dark);
   color: white;
-  transform: translateX(-4px);           /* se corre un poco hacia el contenido */
+  transform: translateX(-4px);
 }
 
-/* NavLink agrega la clase "active" al link de la página actual */
 .panel-link.active {
   background-color: var(--primary);
   color: white;
   box-shadow: 0 4px 16px rgba(127, 19, 236, 0.4);
 }
 
-/* Cuenta: avatar con inicial, nombre, email y botón de salir */
 .panel-usuario {
   display: flex;
   align-items: center;
@@ -97,7 +94,7 @@
 .panel-usuario-datos span {
   font-size: 12px;
   overflow: hidden;
-  text-overflow: ellipsis;               /* corta el email largo con "..." */
+  text-overflow: ellipsis;
 }
 
 .panel-salir {
@@ -116,7 +113,7 @@
   flex: 1;
   min-width: 0;
   padding: 32px 24px;
-  /* Foto de la cueva con una capa oscura y un brillo violeta arriba a la izquierda */
+
   background-image:
     radial-gradient(circle at 0% 0%, rgba(127, 19, 236, 0.25), transparent 40%),
     linear-gradient(rgba(20, 17, 24, 0.7), rgba(20, 17, 24, 0.9)),
@@ -126,7 +123,6 @@
   background-attachment: fixed;
 }
 
-/* Tarjetas semitransparentes sobre la foto */
 .panel-principal .tarjeta {
   background-color: rgba(35, 27, 46, 0.8);
   backdrop-filter: blur(8px);
@@ -144,7 +140,6 @@
   animation: aparecer 0.5s;
 }
 
-/* En celular el menú pasa arriba */
 @media (max-width: 767px) {
   .panel {
     flex-direction: column;

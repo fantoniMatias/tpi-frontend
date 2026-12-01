@@ -2,7 +2,6 @@ import { Link, NavLink } from "react-router-dom";
 import Icon from "./Icon";
 import "../styles/panel-layout.css";
 
-// Marco de las páginas privadas. "children" es el contenido de cada página
 export default function PanelLayout({ titulo, subtitulo, usuario, onLogout, children }) {
   return (
     <div className="panel">
@@ -39,7 +38,6 @@ export default function PanelLayout({ titulo, subtitulo, usuario, onLogout, chil
           )}
         </nav>
 
-        {/* Cuenta: igual que el botón de cuenta del header */}
         <div className="panel-usuario">
           <span className="panel-avatar">{usuario.username[0].toUpperCase()}</span>
           <div className="panel-usuario-datos">

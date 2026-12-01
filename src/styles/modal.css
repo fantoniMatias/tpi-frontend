@@ -1,6 +1,5 @@
-/* Ventana emergente de los planes */
 .modal-fondo {
-  position: fixed;                       /* cubre toda la pantalla */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -11,7 +10,6 @@
   animation: oscurecer 0.25s;
 }
 
-/* El fondo aparece de a poco y la ventana crece desde más chica */
 @keyframes oscurecer {
   from { opacity: 0; }
 }
@@ -27,7 +25,7 @@
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);      /* la centra en la pantalla */
+  transform: translate(-50%, -50%);
   z-index: 101;
   width: calc(100% - 32px);
   max-width: 460px;
@@ -54,7 +52,7 @@
 }
 
 .modal-cerrar {
-  margin-left: auto;                     /* lo empuja a la derecha */
+  margin-left: auto;
   background: none;
   border: none;
   color: var(--text-muted);

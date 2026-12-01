@@ -1,4 +1,3 @@
-/* Página del admin para gestionar planes: formulario a la izquierda y lista a la derecha */
 .admin-planes {
   display: flex;
   flex-wrap: wrap;
@@ -19,7 +18,6 @@
   margin-bottom: 16px;
 }
 
-/* Los campos de números van de a dos por fila */
 .admin-planes-numeros {
   display: flex;
   flex-wrap: wrap;

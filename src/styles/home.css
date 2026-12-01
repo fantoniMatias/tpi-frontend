@@ -1,12 +1,10 @@
-/* Inicio: una sola foto de fondo para toda la página */
 .home {
   background-image: linear-gradient(rgba(20, 17, 24, 0.45), rgba(20, 17, 24, 0.85)), url("/fondos/hero.webp");
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;          /* la foto queda quieta y las tarjetas pasan por encima */
+  background-attachment: fixed;
 }
 
-/* Tarjetas semitransparentes: se ve la foto desenfocada por detrás */
 .home .tarjeta {
   background-color: rgba(35, 27, 46, 0.75);
   backdrop-filter: blur(8px);

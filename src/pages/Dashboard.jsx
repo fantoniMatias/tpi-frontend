@@ -26,7 +26,7 @@ export default function Dashboard({ usuario, onLogout }) {
 
       <div className="servidores-lista">
         {servidores.map((servidor) => {
-          // Uso simulado: encendido usa 12% de CPU (igual que en su panel) y 40% de la RAM
+
           const encendido = servidor.estado === "encendido";
           const cpu = encendido ? 12 : 0;
           const ram = encendido ? 40 : 0;

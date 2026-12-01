@@ -37,7 +37,6 @@ export default function CrearServidor({ usuario, onLogout }) {
     setPagando(true);
   };
 
-  // Se llama desde Pago al tocar "Confirmar compra"
   const confirmarCompra = async (metodo) => {
     const respuesta = await axios.post(
       `${API_URL}/servidores`,

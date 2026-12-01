@@ -20,7 +20,6 @@ const SECCIONES = [
   }
 ];
 
-// Bloques de foto y texto. En CSS se alternan: foto a la izquierda, después a la derecha
 export default function Destacados() {
   return (
     <section className="destacados">
