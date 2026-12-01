@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API_URL, conToken } from "../config";
 import PanelLayout from "../components/PanelLayout";
+import Pago from "../components/Pago";
 import "../styles/crear-servidor.css";
 
 export default function CrearServidor({ usuario, onLogout }) {
@@ -16,6 +17,7 @@ export default function CrearServidor({ usuario, onLogout }) {
   const [software, setSoftware] = useState("vanilla");
   const [version, setVersion] = useState("1.20.4");
   const [error, setError] = useState("");
+  const [pagando, setPagando] = useState(false);
 
   useEffect(() => {
     axios.get(`${API_URL}/planes`).then((respuesta) => setPlanes(respuesta.data));
@@ -32,6 +34,11 @@ export default function CrearServidor({ usuario, onLogout }) {
       return;
     }
 
+    setPagando(true);
+  };
+
+  // Se llama desde Pago al tocar "Confirmar compra"
+  const confirmarCompra = async (metodo) => {
     const respuesta = await axios.post(
       `${API_URL}/servidores`,
       {
@@ -40,7 +47,9 @@ export default function CrearServidor({ usuario, onLogout }) {
         edicion,
         tipo_software: software,
         version,
-        id_ubicacion: idUbicacion
+        id_ubicacion: idUbicacion,
+        metodo_pago: metodo,
+        monto: Number(plan.precio)
       },
       conToken()
     );
@@ -55,6 +64,15 @@ export default function CrearServidor({ usuario, onLogout }) {
       usuario={usuario}
       onLogout={onLogout}
     >
+      {pagando ? (
+        <Pago
+          nombre={nombre}
+          detalle={`Plan ${plan.nombre} - ${plan.ram_gb} GB de RAM`}
+          total={Number(plan.precio)}
+          onConfirmar={confirmarCompra}
+          onVolver={() => setPagando(false)}
+        />
+      ) : (
       <form className="tarjeta crear" onSubmit={handleSubmit}>
         <div className="campo">
           <label>Nombre del servidor</label>
@@ -115,13 +133,13 @@ export default function CrearServidor({ usuario, onLogout }) {
 
         {error && <p className="mensaje-error">{error}</p>}
 
-        <button className="btn btn-primary btn-block">Crear servidor</button>
-        <p className="texto-suave">Es una compra simulada: no se cobra nada.</p>
+        <button className="btn btn-primary btn-block">Continuar al pago</button>
 
         <button type="button" className="btn btn-secondary btn-block" onClick={() => navigate("/servidor-personalizado")}>
           ¿Ningún plan te sirve? Armá uno personalizado
         </button>
       </form>
+      )}
     </PanelLayout>
   );
 }

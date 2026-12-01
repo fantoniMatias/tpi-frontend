@@ -14,3 +14,25 @@
   font-size: 20px;
   font-weight: 700;
 }
+
+/* Cada método de pago: una caja que se marca en violeta al elegirla */
+.pago-opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  background: var(--bg-darker);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.pago-opcion.activa {
+  border-color: var(--primary-light);
+}
+
+.pago-opcion input {
+  accent-color: var(--primary-light);
+}
