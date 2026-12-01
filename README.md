@@ -33,8 +33,8 @@ La dirección del backend se cambia en `src/config.js`.
 | `/login` | Iniciar sesión | Público |
 | `/registro` | Crear una cuenta | Público |
 | `/dashboard` | Mis servidores, con uso de CPU y RAM simulado | Con sesión |
-| `/crear-servidor` | Crear un servidor eligiendo un plan | Con sesión |
-| `/servidor-personalizado` | Crear un servidor eligiendo RAM y disco (el precio se calcula solo) | Con sesión |
+| `/crear-servidor` | Crear un servidor eligiendo un plan, con paso de pago simulado | Con sesión |
+| `/servidor-personalizado` | Crear un servidor eligiendo RAM y disco (el precio se calcula solo), con paso de pago simulado | Con sesión |
 | `/servidores/:id` | Panel de un servidor: encender, apagar, eliminar y consola simulada | Con sesión |
 | `/admin/planes` | Ver, agregar, editar y eliminar planes | Admin |
 | `/admin` | Métricas, todos los servidores y gestión de usuarios | Admin |
